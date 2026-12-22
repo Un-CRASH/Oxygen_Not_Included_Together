@@ -132,6 +132,8 @@ namespace ONI_Together.Patches.World
 					go.AddOrGet<ArtifactModuleSyncer>();
 					return;
 				}
+				if (go.GetDef<OrbitalDeployCargoModule.Def>() != null)
+					go.AddOrGet<OrbitalDeploySyncer>();
 				if (go.GetComponents<Storage>().Length > 1)
 					return;
 				// fuel, oxidizer and radbolt tanks, cargo bays, the robo pilot's data banks, the drill's diamonds,
